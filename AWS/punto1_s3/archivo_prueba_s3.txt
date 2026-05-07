@@ -1,0 +1,3 @@
+Este es un archivo de prueba para el taller de S3.
+Fecha: 2026-05-06
+Linea: archivo unico para carga y descarga.
