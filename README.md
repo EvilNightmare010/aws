@@ -15,6 +15,7 @@ Este README guia la ejecucion completa del taller. Seguir el orden y agregar evi
 - [Dockerfile.lambda](Dockerfile.lambda) (imagen para Lambda).
 - [run_container.sh](run_container.sh) (ejecucion local con Docker).
 - [.env.example](.env.example) (variables de entorno).
+- Carpeta de evidencias: [evidencias](evidencias) (capturas organizadas por punto).
 - Carpeta S3 para el punto 1: [AWS/punto1_s3](AWS/punto1_s3).
   - [AWS/punto1_s3/archivo_prueba_s3.txt](AWS/punto1_s3/archivo_prueba_s3.txt)
   - [AWS/punto1_s3/archivos_multiples](AWS/punto1_s3/archivos_multiples)
@@ -46,7 +47,7 @@ aws s3api create-bucket \
 aws s3api head-bucket --bucket user-1018233565-ueia-so
 ```
 
-EVIDENCIA 1A: insertar captura del bucket creado en la consola S3.
+EVIDENCIA 1A: insertar captura del bucket creado en la consola S3 en [evidencias/1_s3](evidencias/1_s3).
 
 ### 1b) Operaciones usando Bash / AWS CLI
 1. Cargar un archivo:
@@ -77,9 +78,9 @@ sha256sum AWS/punto1_s3/archivos_multiples/archivo_multi_1.txt AWS/punto1_s3/arc
 sha256sum AWS/punto1_s3/descargas_cli_multi/archivo_multi_1.txt AWS/punto1_s3/descargas_cli_multi/archivo_multi_2.txt AWS/punto1_s3/descargas_cli_multi/archivo_multi_3.txt
 ```
 
-EVIDENCIA 1B-1: captura del comando de carga y listado en S3.
-EVIDENCIA 1B-2: captura de descarga y hashes iguales.
-EVIDENCIA 1B-3: captura de carga/descarga multiple y listado del prefijo.
+EVIDENCIA 1B-1: captura del comando de carga y listado en S3 en [evidencias/1_s3](evidencias/1_s3).
+EVIDENCIA 1B-2: captura de descarga y hashes iguales en [evidencias/1_s3](evidencias/1_s3).
+EVIDENCIA 1B-3: captura de carga/descarga multiple y listado del prefijo en [evidencias/1_s3](evidencias/1_s3).
 
 ### 1c) Operaciones usando boto3 (Python)
 1. Crear entorno e instalar boto3:
@@ -105,8 +106,8 @@ python3 AWS/punto1_s3/boto3_punto1_s3.py multi \
   --download-dir AWS/punto1_s3/descargas_boto3_multi
 ```
 
-EVIDENCIA 1C-1: captura de salida del script (verificacion OK).
-EVIDENCIA 1C-2: captura del listado en S3 del prefijo boto3-multi.
+EVIDENCIA 1C-1: captura de salida del script (verificacion OK) en [evidencias/1_s3](evidencias/1_s3).
+EVIDENCIA 1C-2: captura del listado en S3 del prefijo boto3-multi en [evidencias/1_s3](evidencias/1_s3).
 
 ## 2) Despliegue de aplicacion FastAPI en Amazon EC2
 
@@ -120,7 +121,7 @@ git remote add origin <URL_DEL_REPO>
 git push -u origin main
 ```
 
-EVIDENCIA 2A: captura del repo en GitHub con archivos.
+EVIDENCIA 2A: captura del repo en GitHub con archivos en [evidencias/2_ec2](evidencias/2_ec2).
 
 ### 2b) Crear instancia EC2
 - AMI recomendada: Ubuntu 22.04 LTS.
@@ -129,8 +130,8 @@ EVIDENCIA 2A: captura del repo en GitHub con archivos.
   - Inbound SSH 22 desde tu IP.
   - Inbound TCP 8000 desde 0.0.0.0/0.
 
-EVIDENCIA 2B-1: captura de la instancia en estado running.
-EVIDENCIA 2B-2: captura del Security Group con el puerto 8000 abierto.
+EVIDENCIA 2B-1: captura de la instancia en estado running en [evidencias/2_ec2](evidencias/2_ec2).
+EVIDENCIA 2B-2: captura del Security Group con el puerto 8000 abierto en [evidencias/2_ec2](evidencias/2_ec2).
 
 ### 2c) Clonar y ejecutar en la instancia
 ```bash
@@ -146,8 +147,8 @@ pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-EVIDENCIA 2C-1: captura del `curl http://localhost:8000/` en la instancia.
-EVIDENCIA 2C-2: captura en navegador `http://<PUBLIC_IP>:8000/`.
+EVIDENCIA 2C-1: captura del `curl http://localhost:8000/` en la instancia en [evidencias/2_ec2](evidencias/2_ec2).
+EVIDENCIA 2C-2: captura en navegador `http://<PUBLIC_IP>:8000/` en [evidencias/2_ec2](evidencias/2_ec2).
 
 ### 2d) Servicio systemd (autoarranque)
 ```bash
@@ -174,7 +175,7 @@ sudo systemctl start fastapi-app
 sudo systemctl status fastapi-app
 ```
 
-EVIDENCIA 2D: captura del servicio `active (running)`.
+EVIDENCIA 2D: captura del servicio `active (running)` en [evidencias/2_ec2](evidencias/2_ec2).
 
 ## 3) Desarrollo y despliegue de la aplicacion FastAPI
 
@@ -197,7 +198,7 @@ curl -X POST \
 curl "http://localhost:8000/images/?username=juan&image_name=imagen.png"
 ```
 
-EVIDENCIA 3A: captura de respuesta exitosa POST y GET.
+EVIDENCIA 3A: captura de respuesta exitosa POST y GET en [evidencias/3_app](evidencias/3_app).
 
 ### 3b) S3 y RDS
 - Bucket: `user-1018233565-ueia-so`.
@@ -206,8 +207,8 @@ EVIDENCIA 3A: captura de respuesta exitosa POST y GET.
   `postgresql+psycopg2://user:password@rds-endpoint:5432/dbname`
 - La tabla se crea automaticamente al iniciar la app.
 
-EVIDENCIA 3B-1: captura del bucket con objetos almacenados por usuario.
-EVIDENCIA 3B-2: captura del RDS en estado disponible.
+EVIDENCIA 3B-1: captura del bucket con objetos almacenados por usuario en [evidencias/3_app](evidencias/3_app).
+EVIDENCIA 3B-2: captura del RDS en estado disponible en [evidencias/3_app](evidencias/3_app).
 
 ### 3c) Contenerizacion (Docker)
 ```bash
@@ -217,7 +218,7 @@ docker build -t fastapi-test .
 ./run_container.sh
 ```
 
-EVIDENCIA 3C: captura del contenedor ejecutando y respuesta en navegador.
+EVIDENCIA 3C: captura del contenedor ejecutando y respuesta en navegador en [evidencias/3_app](evidencias/3_app).
 
 ### 3d) Publicacion en ECR
 1. Crear repositorio en ECR (ejemplo: fastapi-s3-rds).
@@ -232,7 +233,7 @@ docker tag fastapi-s3-rds-lambda:latest <account>.dkr.ecr.<region>.amazonaws.com
 docker push <account>.dkr.ecr.<region>.amazonaws.com/fastapi-s3-rds:latest
 ```
 
-EVIDENCIA 3D: captura del repositorio ECR con la imagen publicada.
+EVIDENCIA 3D: captura del repositorio ECR con la imagen publicada en [evidencias/3_app](evidencias/3_app).
 
 ### 3e) Despliegue en AWS Lambda
 1. Crear funcion Lambda desde imagen ECR.
@@ -241,14 +242,14 @@ EVIDENCIA 3D: captura del repositorio ECR con la imagen publicada.
 4. Si RDS esta en VPC, asociar la Lambda a la VPC y SG correctos.
 5. Crear Function URL (Auth: NONE).
 
-EVIDENCIA 3E-1: captura de la funcion Lambda creada.
-EVIDENCIA 3E-2: captura de la Function URL y prueba con curl.
+EVIDENCIA 3E-1: captura de la funcion Lambda creada en [evidencias/3_app](evidencias/3_app).
+EVIDENCIA 3E-2: captura de la Function URL y prueba con curl en [evidencias/3_app](evidencias/3_app).
 
 ### 3f) Entrega del proyecto
 - El repositorio debe contener codigo, Dockerfiles, scripts, README y evidencias.
 - Agregar las capturas en el README o en una carpeta de evidencias y enlazarlas desde aqui.
 
-EVIDENCIA 3F: captura del repo final con evidencias incluidas.
+EVIDENCIA 3F: captura del repo final con evidencias incluidas en [evidencias/3_app](evidencias/3_app).
 
 ## 4) Checklist final para ejecutar en otro computador (AWS)
 1. Clonar el repo y verificar que la carpeta AWS exista.
