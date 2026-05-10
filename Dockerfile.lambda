@@ -1,15 +1,17 @@
-# AWS Lambda base image for Python
+# Imagen base oficial para Lambda.
 FROM public.ecr.aws/lambda/python:3.11
 
-# Lambda task root is the working directory
+# Directorio de trabajo en Lambda.
 WORKDIR ${LAMBDA_TASK_ROOT}
 
-# Install dependencies
+# Copia lista de dependencias.
 COPY requirements.txt .
+
+# Instala dependencias.
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
+# Copia el codigo de la app.
 COPY main.py .
 
-# Lambda handler
+# Handler de entrada para Lambda.
 CMD ["main.handler"]

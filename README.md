@@ -244,23 +244,3 @@ EVIDENCIA 3D: captura del repositorio ECR con la imagen publicada en [evidencias
 
 EVIDENCIA 3E-1: captura de la funcion Lambda creada en [evidencias/3_app](evidencias/3_app).
 EVIDENCIA 3E-2: captura de la Function URL y prueba con curl en [evidencias/3_app](evidencias/3_app).
-
-### 3f) Entrega del proyecto
-- El repositorio debe contener codigo, Dockerfiles, scripts, README y evidencias.
-- Agregar las capturas en el README o en una carpeta de evidencias y enlazarlas desde aqui.
-
-EVIDENCIA 3F: captura del repo final con evidencias incluidas en [evidencias/3_app](evidencias/3_app).
-
-## 4) Checklist final para ejecutar en otro computador (AWS)
-1. Clonar el repo y verificar que la carpeta AWS exista.
-2. Configurar AWS CLI y validar con `aws sts get-caller-identity`.
-3. Ejecutar todo el punto 1 (S3) y guardar capturas.
-4. Crear RDS PostgreSQL y preparar `DATABASE_URL`.
-5. Configurar `.env` con `AWS_REGION`, `S3_BUCKET` y `DATABASE_URL`.
-6. Probar endpoints locales (POST/GET) y guardar capturas.
-7. Crear EC2, clonar repo en la instancia, levantar la app y guardar capturas.
-8. Configurar systemd para autoarranque y guardar captura del servicio activo.
-9. Construir Docker local y validar funcionamiento.
-10. Crear ECR, publicar imagen y guardar captura.
-11. Crear Lambda con la imagen ECR, configurar variables, Function URL y capturas.
-12. Subir evidencias al repo y hacer `git push` final.

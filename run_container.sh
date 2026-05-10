@@ -1,12 +1,11 @@
 #!/bin/bash
+# Usa bash como interprete del script.
 
-# Construir la imagen Docker usando el Dockerfile del directorio actual
-docker build -t fastapi-test .
+docker build -t fastapi-test .  # Construye la imagen Docker local.
 
-# Ejecutar el contenedor y mapear el puerto 8000 del contenedor al puerto 8000 del host
-ENV_FILE=""
-if [[ -f .env ]]; then
-	ENV_FILE="--env-file .env"
-fi
+ENV_FILE=""  # Inicializa variable para cargar .env si existe.
+if [[ -f .env ]]; then  # Verifica si el archivo .env existe.
+	ENV_FILE="--env-file .env"  # Agrega opcion para variables de entorno.
+fi  # Finaliza la condicion.
 
-docker run $ENV_FILE -p 8000:8000 fastapi-test
+docker run $ENV_FILE -p 8000:8000 fastapi-test  # Ejecuta contenedor y expone puerto.

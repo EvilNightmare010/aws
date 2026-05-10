@@ -1,17 +1,17 @@
-# Imagen base ligera con Python preinstalado
+# Imagen base ligera con Python.
 FROM python:3.11-slim
 
-# Define el directorio de trabajo dentro del contenedor
+# Define directorio de trabajo en el contenedor.
 WORKDIR /app
 
-# Copia todos los archivos del proyecto al directorio /app del contenedor
+# Copia el proyecto al contenedor.
 COPY . /app
 
-# Instalar las dependencias
+# Instala dependencias de Python.
 RUN pip install -r requirements.txt
 
-# Expone el puerto 8000 (para que se pueda acceder desde el navegador)
+# Expone el puerto de la aplicacion.
 EXPOSE 8000
 
-# Comando que se ejecutará cuando se inicie el contenedor
+# Comando de arranque.
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
